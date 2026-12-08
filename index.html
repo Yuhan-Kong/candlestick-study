@@ -19,7 +19,9 @@ h3 { font-size: 18px; margin: 26px 0 6px; }
 svg.chart { width: 100%; height: auto; display: block; }
 svg.chart.small { max-width: 420px; }
 .grid { stroke: #eaeef2; stroke-width: 1; } .grid.faint { stroke:#f3f4f6; }
-.axis { font-size: 11px; fill: #8b949e; }
+.axis { font-size: var(--fs, 11px); fill: #8b949e; }
+.legend-t { fill: #3b424a; font-weight: 500; }
+.axis-val { font-size: var(--fs-s, 10.5px); fill: #24292f; text-anchor: middle; font-weight: 600; }
 .lbl { font-size: 14px; fill: var(--fg); } .lbl.muted { fill: var(--muted); }
 .mark { fill: #c2410c; } .markt { font-size: 11px; fill: #fff; text-anchor: middle; font-weight: 700; }
 .tip { position:absolute; display:none; pointer-events:none; background:#1f2328ee; color:#fff; font-size:12.5px; line-height:1.5; padding:8px 10px; border-radius:8px; z-index:5; width:180px; }
@@ -80,7 +82,7 @@ nav.top { font-size: 14px; margin-bottom: 14px; } nav.top a { color: var(--muted
 .picker select, .picker input { font: inherit; font-size: 15px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); background: #fff; }
 .picker button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 14px; }
 .picker .data-note { flex-basis: 100%; }
-.clabel { font-size: 10px; fill: #c2410c; text-anchor: middle; font-weight: 600; }
+.clabel { font-size: var(--fs-s, 10px); fill: #c2410c; text-anchor: middle; font-weight: 600; }
 .book.general::before { content: "📘 通用讲法（书中细节以原书为准）"; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; margin: 12px 0; }
 .gallery .g { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; grid-template-columns: 52px 1fr; gap: 4px 10px; font-size: 14px; line-height: 1.6; }
@@ -114,7 +116,7 @@ nav.top { font-size: 14px; margin-bottom: 14px; } nav.top a { color: var(--muted
 #filters button.on { background: var(--fg); color: #fff; border-color: var(--fg); }
 main.wide { max-width: 1180px; }
 .private-badge { display: inline-block; background: #7c3aed; color: #fff; font-size: 12px; border-radius: 999px; padding: 2px 10px; margin-left: 8px; vertical-align: middle; }
-.clabel.fail { fill: #9aa4b2; font-weight: 500; } .clabel.turnL { fill: #1d4ed8; font-size: 11.5px; } .clabel.turnH { fill: #c2410c; font-size: 11.5px; }
+.clabel.fail { fill: #9aa4b2; font-weight: 500; } .clabel.turnL { fill: #1d4ed8; font-size: calc(var(--fs-s, 10px) * 1.15); } .clabel.turnH { fill: #c2410c; font-size: calc(var(--fs-s, 10px) * 1.15); }
 .clabel.pend { fill: #7c3aed; } .clabel.recent { fill: #374151; }
 .turn { display: grid; grid-template-columns: 150px 1fr; gap: 4px 14px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 8px 0; font-size: 14px; }
 .turn .ex { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
@@ -126,7 +128,7 @@ main.wide { max-width: 1180px; }
 .tdot.buy, .tag.buy { background: #059669; color: #fff; } .tdot.sell, .tag.sell { background: #c026d3; color: #fff; }
 .band-l { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; font-weight: 600; }
 .clabel { paint-order: stroke; stroke: #fff; stroke-width: 2.5px; stroke-linejoin: round; }
-.axis-tag { font-size: 10.5px; fill: #fff; text-anchor: middle; font-weight: 700; }
+.axis-tag { font-size: var(--fs-s, 10.5px); fill: #fff; text-anchor: middle; font-weight: 700; }
 .grade { display: inline-block; padding: 1px 8px; border-radius: 6px; font-weight: 700; font-size: 13px; cursor: help; }
 .grade.ga { background: #dcfce7; color: #166534; } .grade.gb { background: #e0f2fe; color: #075985; } .grade.gc { background: #fef9c3; color: #854d0e; } .grade.gd { background: #fee2e2; color: #991b1b; }
 /* 复盘页成交表：每列固定对齐方式，标签不折行，备注悬挂缩进 */

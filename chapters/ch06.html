@@ -24,7 +24,9 @@ h3 { font-size: 18px; margin: 26px 0 6px; }
 svg.chart { width: 100%; height: auto; display: block; }
 svg.chart.small { max-width: 420px; }
 .grid { stroke: #eaeef2; stroke-width: 1; } .grid.faint { stroke:#f3f4f6; }
-.axis { font-size: 11px; fill: #8b949e; }
+.axis { font-size: var(--fs, 11px); fill: #8b949e; }
+.legend-t { fill: #3b424a; font-weight: 500; }
+.axis-val { font-size: var(--fs-s, 10.5px); fill: #24292f; text-anchor: middle; font-weight: 600; }
 .lbl { font-size: 14px; fill: var(--fg); } .lbl.muted { fill: var(--muted); }
 .mark { fill: #c2410c; } .markt { font-size: 11px; fill: #fff; text-anchor: middle; font-weight: 700; }
 .tip { position:absolute; display:none; pointer-events:none; background:#1f2328ee; color:#fff; font-size:12.5px; line-height:1.5; padding:8px 10px; border-radius:8px; z-index:5; width:180px; }
@@ -85,7 +87,7 @@ nav.top { font-size: 14px; margin-bottom: 14px; } nav.top a { color: var(--muted
 .picker select, .picker input { font: inherit; font-size: 15px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); background: #fff; }
 .picker button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 14px; }
 .picker .data-note { flex-basis: 100%; }
-.clabel { font-size: 10px; fill: #c2410c; text-anchor: middle; font-weight: 600; }
+.clabel { font-size: var(--fs-s, 10px); fill: #c2410c; text-anchor: middle; font-weight: 600; }
 .book.general::before { content: "📘 通用讲法（书中细节以原书为准）"; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; margin: 12px 0; }
 .gallery .g { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; grid-template-columns: 52px 1fr; gap: 4px 10px; font-size: 14px; line-height: 1.6; }
@@ -119,19 +121,19 @@ nav.top { font-size: 14px; margin-bottom: 14px; } nav.top a { color: var(--muted
 #filters button.on { background: var(--fg); color: #fff; border-color: var(--fg); }
 main.wide { max-width: 1180px; }
 .private-badge { display: inline-block; background: #7c3aed; color: #fff; font-size: 12px; border-radius: 999px; padding: 2px 10px; margin-left: 8px; vertical-align: middle; }
-.clabel.fail { fill: #9aa4b2; font-weight: 500; } .clabel.turnL { fill: #1d4ed8; font-size: 11.5px; } .clabel.turnH { fill: #c2410c; font-size: 11.5px; }
+.clabel.fail { fill: #9aa4b2; font-weight: 500; } .clabel.turnL { fill: #1d4ed8; font-size: calc(var(--fs-s, 10px) * 1.15); } .clabel.turnH { fill: #c2410c; font-size: calc(var(--fs-s, 10px) * 1.15); }
 .clabel.pend { fill: #7c3aed; } .clabel.recent { fill: #374151; }
 .turn { display: grid; grid-template-columns: 150px 1fr; gap: 4px 14px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 8px 0; font-size: 14px; }
 .turn .ex { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .selfcheck { border: 2px solid #7c3aed33; background: #faf5ff; border-radius: 12px; padding: 12px 16px; margin: 14px 0; }
 .selfcheck h4 { margin: 0 0 6px; color: #6d28d9; }
-.tag.tg { background: #ede9fe; color: #6d28d9; }
+.tag.tg { background: #ede9fe; color: #6d28d9; } .tag.wash { background: #fee2e2; color: #b91c1c; } .tag.earn { background: #fef3c7; color: #92400e; }
 .tradet { font-size: 9.5px; fill: #fff; text-anchor: middle; font-weight: 700; pointer-events: none; }
 .tdot { display: inline-block; width: 17px; height: 17px; line-height: 17px; border-radius: 50%; color: #fff; text-align: center; font-size: 10px; }
 .tdot.buy, .tag.buy { background: #059669; color: #fff; } .tdot.sell, .tag.sell { background: #c026d3; color: #fff; }
 .band-l { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; font-weight: 600; }
 .clabel { paint-order: stroke; stroke: #fff; stroke-width: 2.5px; stroke-linejoin: round; }
-.axis-tag { font-size: 10.5px; fill: #fff; text-anchor: middle; font-weight: 700; }
+.axis-tag { font-size: var(--fs-s, 10.5px); fill: #fff; text-anchor: middle; font-weight: 700; }
 .grade { display: inline-block; padding: 1px 8px; border-radius: 6px; font-weight: 700; font-size: 13px; cursor: help; }
 .grade.ga { background: #dcfce7; color: #166534; } .grade.gb { background: #e0f2fe; color: #075985; } .grade.gc { background: #fef9c3; color: #854d0e; } .grade.gd { background: #fee2e2; color: #991b1b; }
 /* 复盘页成交表：每列固定对齐方式，标签不折行，备注悬挂缩进 */
@@ -166,7 +168,7 @@ table.deals td:first-child, table.deals td:nth-child(3) { white-space: nowrap; }
 .q2.gg { background: #eaf2fc; } .q2.bb { background: #fdf0ea; } .q2.big { outline: 2px solid #1f2328; }
 .focus { display: grid; gap: 8px; } .focus .f { background: #fff; border: 1px solid var(--line); border-left: 4px solid #a3a39e; border-radius: 8px; padding: 8px 12px; font-size: 14px; }
 .focus .f.warn { border-left-color: #eb6834; } .focus .f.good { border-left-color: #2a78d6; }
-.top-nav { display: flex; gap: 8px; margin: 6px 0 14px; } .top-nav a { border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; text-decoration: none; color: var(--fg); background: #fff; font-size: 14px; }
+.top-nav { display: flex; gap: 8px; margin: 6px 0 14px; flex-wrap: wrap; align-items: center; } .top-nav a { border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; text-decoration: none; color: var(--fg); background: #fff; font-size: 14px; }
 .top-nav a.on { background: var(--fg); color: #fff; border-color: var(--fg); }
 .story-days { margin: 6px 0; padding-left: 0; list-style: none; font-size: 14px; } .story-days li { margin: 3px 0; display: flex; gap: 8px; align-items: center; }
 .story-days .pw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; flex: none; }
@@ -183,6 +185,41 @@ table.deals td:first-child, table.deals td:nth-child(3) { white-space: nowrap; }
 .rp h4 { margin: 2px 0 6px; font-size: 16px; } .rp p { margin: 5px 0; line-height: 1.65; }
 .rp.good { border-left-color: #2a78d6; } .rp.bad { border-left-color: #eb6834; } .rp.warn { border-left-color: #eb6834; background: #fffaf7; } .rp.info { border-left-color: #7c3aed; }
 .rp .fix { background: #f6f8fa; border-radius: 8px; padding: 6px 10px; }
+
+/* 看盘助手：大盘条、刚发生了什么、如果现在买入 */
+.mk-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+.mk { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; line-height: 1.5; }
+.evlist { margin: 4px 0; padding-left: 18px; font-size: 14px; } .evlist li { margin: 2px 0; } .evlist li.fresh { background: #fef9c3; border-radius: 4px; }
+.ifbuy { border-radius: 8px; padding: 5px 9px; background: #f6f8fa; } .ifbuy.warn { background: #fff4ed; } .ifbuy.good { background: #eef5fd; }
+details.rp > summary { cursor: pointer; }
+
+/* 财报日历 */
+.ecal { display: grid; gap: 4px; font-size: 13px; }
+.ewk { display: grid; grid-template-columns: 56px repeat(5, 1fr); gap: 4px; }
+.ehead div { color: var(--muted, #656d76); font-size: 12px; text-align: center; }
+.ewl { color: #656d76; font-size: 12px; padding-top: 6px; }
+.ecell { background: #fff; border: 1px solid var(--line); border-radius: 8px; min-height: 54px; padding: 4px 5px; }
+.ecell.today { border: 2px solid #1f2328; } .ecell.past { background: #f6f8fa; opacity: .6; }
+.ed { font-size: 11.5px; color: #656d76; margin-bottom: 2px; }
+.ec { display: inline-flex; gap: 3px; align-items: baseline; border-radius: 999px; padding: 1px 7px; margin: 1px 2px 1px 0; text-decoration: none; font-size: 12px; border: 1.5px solid #6d28d9; }
+.ec span { font-size: 11px; }
+.ec.held { background: #ede9fe; color: #4c1d95; } .ec.wl { background: #fff; color: #1f2328; border-color: #8c959f; }
+.ec.est { border-style: dashed; }
+
+/* 顶部搜索 */
+.search { position: relative; margin-left: auto; }
+.search input { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; width: 250px; background: #fff; }
+.search input:focus { outline: 2px solid #2a78d6; outline-offset: 0; }
+.sbox { position: absolute; right: 0; top: 36px; width: 320px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.12); z-index: 50; padding: 4px; }
+.sr { padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+.sr span { color: #656d76; font-size: 13px; flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .sr i { font-style: normal; font-size: 12px; padding: 0 7px; border-radius: 999px; }
+.sr.on, .sr:hover { background: #eef5fd; } .sr.none { color: #656d76; cursor: default; }
+.live-card.flash { outline: 3px solid #f59e0b; outline-offset: 2px; transition: outline-color 1.5s; }
+
+/* 看盘：规则检查 */
+.rl { margin: 3px 0; padding: 3px 9px; border-left: 3px solid #d0d7de; font-size: 13.5px; line-height: 1.55; } .rl .muted { font-size: 12.5px; }
+.rl.no { border-left-color: #c2410c; background: #fff7f2; } .rl.buy { border-left-color: #2a78d6; background: #f3f8fe; }
+.rl.bear { border-left-color: #eb6834; } .rl.hold { border-left-color: #7c3aed; } .rl.warn { border-left-color: #a3a39e; } .rl.none { color: #656d76; border-left-color: #e5e7eb; }
 </style>
 </head>
 <body>
@@ -301,6 +338,37 @@ function el(tag, attrs, parent) {
   return e;
 }
 const fmt = n => n.toFixed(2);
+
+// 字号跟实际显示宽度走：图按 900 宽画，放进窄卡片会整体缩小（11px 可能只剩 7px）。k = 900 / 实际宽度（1–2.4），
+// 字号、右侧价格轴宽度都乘 k，屏幕上的字约 12px。宽度变化（窗口缩放、展开折叠的图）时自动重画。
+function scaleOf(box, W) { const w = box.clientWidth || box.getBoundingClientRect().width; return w > 0 ? Math.min(2.4, Math.max(1, W / w)) : 1; }
+function watchWidth(box, chart) {
+  if (!window.ResizeObserver || box._ro) return;
+  let last = box.clientWidth;
+  box._ro = new ResizeObserver(() => { const w = box.clientWidth; if (w && Math.abs(w - last) > Math.max(24, last * 0.06)) { last = w; chart.draw(); } });
+  box._ro.observe(box);
+}
+function fontVars(svg, k) { svg.style.setProperty("--fs", 12 * k + "px"); svg.style.setProperty("--fs-s", 11 * k + "px"); }
+// 图例：价位线 / 区间的名称放在图的上方，不压在 K 线上。items = [{kind:'line'|'band', color, text, opacity}]
+const textW = (t, fs) => [...t].reduce((a, ch) => a + (/[\u2e80-\uffff]/.test(ch) ? 1 : 0.6), 0) * fs;
+function legendLayout(items, x0, x1, fs) {
+  const rowH = fs + 8, out = []; let x = x0, row = 0;
+  items.forEach(it => { const w = 24 + textW(it.text, fs) + 18; if (x > x0 && x + w > x1) { row++; x = x0; } out.push({ ...it, x, row }); x += w; });
+  return { items: out, h: items.length ? (row + 1) * rowH : 0, rowH };
+}
+function drawLegend(svg, L, y0, fs) {
+  L.items.forEach(it => {
+    const cy = y0 + it.row * L.rowH + L.rowH / 2;
+    if (it.kind === "band") el("rect", { x: it.x, y: cy - 5, width: 18, height: 10, rx: 2, fill: it.color, opacity: Math.max(0.35, it.opacity || 0.16) }, svg);
+    else el("line", { x1: it.x, x2: it.x + 18, y1: cy, y2: cy, stroke: it.color, "stroke-width": 2, "stroke-dasharray": "5 3" }, svg);
+    el("text", { x: it.x + 24, y: cy + fs * 0.36, class: "axis legend-t" }, svg).textContent = it.text;
+  });
+}
+// 右侧价格轴上的价签：白底、彩色边框、深色字（颜色只表示是哪条线，文字用正文色，保证看得清）
+function axisTag(svg, W, padR, yy, color, text, fs) {
+  el("rect", { x: W - padR + 2, y: yy - fs * 0.68, width: padR - 4, height: fs * 1.36, rx: 3, fill: "#fff", stroke: color, "stroke-width": 1.5 }, svg);
+  el("text", { x: W - padR + padR / 2, y: yy + fs * 0.36, class: "axis-val" }, svg).textContent = text;
+}
 const fmtVol = v => (v / 1e6).toFixed(1) + "M";
 
 function tooltip(box) {
@@ -320,17 +388,26 @@ function priceChart(container, opts) {
     const S = SCHEMES[scheme];
     box.querySelectorAll("svg").forEach(s => s.remove());
     const rows = opts.rows;
-    const W = 900, H = opts.height || 380;
-    const padL = 8, padR = 58, padT = 14;
-    const volH = opts.volume ? 70 : 0;
-    const priceH = H - padT - volH - 26 - (opts.power ? 16 : 0);   // 多空力量条单独占一条，不压在 K 线上
-    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart" }, null);
-    box.prepend(svg);
-
+    const W = 900, k = scaleOf(box, W), fs = 12 * k;
+    const padL = 8, padR = Math.round(66 * k);
     const lo = Math.min(...rows.map(r => opts.type === "line" ? r.c : r.l));
     const hi = Math.max(...rows.map(r => opts.type === "line" ? r.c : r.h));
     const pad = (hi - lo) * 0.06;
     const yMin = lo - pad, yMax = hi + pad;
+    // 图例（价位线、带名字的区间）放在图上方；不在价格范围内的线不画，图例里注明在图外
+    const inR = v => v >= yMin && v <= yMax;
+    const legItems = [];
+    (opts.lines || []).forEach(L => L.label && legItems.push({ kind: "line", color: L.color || "#c2410c", text: L.label + (inR(L.y) ? "" : L.y > yMax ? "（↑图外）" : "（↓图外）") }));
+    (opts.bands || []).forEach(B => { if (!B.axis && B.label && B.hi >= yMin && B.lo <= yMax) legItems.push({ kind: B.line ? "line" : "band", color: B.color, text: B.label, opacity: B.opacity }); });
+    const LG = legendLayout(legItems, padL, W - padR, fs);
+    const padT = 10 + LG.h + (LG.h ? 4 : 0), xAxisH = Math.max(26, Math.round(fs + 12));
+    const H = (opts.height || 380) + LG.h;
+    const volH = opts.volume ? 70 : 0, volBase = H - xAxisH + 4;
+    const priceH = H - padT - volH - xAxisH - (opts.power ? 16 : 0);   // 多空力量条单独占一条，不压在 K 线上
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart" }, null);
+    fontVars(svg, k);
+    box.prepend(svg);
+    drawLegend(svg, LG, 6, fs);
     const y = p => padT + (yMax - p) / (yMax - yMin) * priceH;
     const step = (W - padL - padR) / rows.length;
     const x = i => padL + step * (i + 0.5);
@@ -340,7 +417,7 @@ function priceChart(container, opts) {
     for (let k = 0; k <= 4; k++) {
       const p = yMin + (yMax - yMin) * k / 4;
       el("line", { x1: padL, x2: W - padR, y1: y(p), y2: y(p), class: "grid" }, svg);
-      el("text", { x: W - padR + 6, y: y(p) + 4, class: "axis" }, svg).textContent = p.toFixed(0);
+      el("text", { x: W - padR + 6, y: k === 0 ? y(p) - 4 : y(p) + fs * 0.36, class: "axis" }, svg).textContent = p.toFixed(0);   // 最低一格写在线上方，不和下面的多空条 / 成交量标签挤在一起
     }
     // 横轴刻度：日线按月份；盘中图（opts.intraday）按整点，开盘那根标 9:30
     let lastM = "";
@@ -348,7 +425,7 @@ function priceChart(container, opts) {
       const m = opts.intraday ? r.time.slice(0, 2) : r.date.slice(0, 7);   // 盘中：同一个小时只标一次（开盘那小时标 9:30）
       if (m !== lastM) {
         lastM = m;
-        el("line", { x1: x(i), x2: x(i), y1: padT, y2: H - 20, class: "grid faint" }, svg);
+        el("line", { x1: x(i), x2: x(i), y1: padT, y2: volBase + 2, class: "grid faint" }, svg);
         el("text", { x: x(i) + 3, y: H - 6, class: "axis" }, svg).textContent = opts.intraday ? (i === 0 ? r.time : r.time.slice(0, 2) + ":00") : +r.date.slice(5, 7) + "月";
       }
     });
@@ -365,16 +442,12 @@ function priceChart(container, opts) {
       }
       if (B.axis) {   // 右侧价格轴上的彩色价签（TradingView 式），互相错开
         let ay = y((B.lo + B.hi) / 2);
-        while (usedY.some(u => Math.abs(u - ay) < 15)) ay += 15;
+        while (usedY.some(u => Math.abs(u - ay) < fs * 1.4)) ay += fs * 1.4;
         usedY.push(ay);
-        el("rect", { x: W - padR + 2, y: ay - 7, width: padR - 4, height: 14, rx: 3, fill: B.color }, svg);
-        el("text", { x: W - padR + padR / 2, y: ay + 4, class: "axis-tag" }, svg).textContent = B.axis;
-        return;
+        el("rect", { x: W - padR + 2, y: ay - fs * 0.68, width: padR - 4, height: fs * 1.36, rx: 3, fill: B.color }, svg);
+        el("text", { x: W - padR + padR / 2, y: ay + fs * 0.36, class: "axis-tag" }, svg).textContent = B.axis;
       }
-      let ly = t - 3;
-      while (usedY.some(u => Math.abs(u - ly) < 12)) ly += 12;
-      usedY.push(ly);
-      el("text", { x: padL + 4, y: ly, class: "axis band-l", fill: B.color }, svg).textContent = B.label;
+      // 名字在上方图例里（不再写在 K 线区域内）
     });
     // 均线、趋势线只画在价格区域内（超出价格范围的部分裁掉，不压到成交量上）
     const clipId = "clip-" + box.id;
@@ -388,13 +461,14 @@ function priceChart(container, opts) {
     (opts.segments || []).forEach(G => {   // 线段（趋势线）：x 为 rows 下标，可超出范围（延伸）
       el("line", { x1: x(G.i1), y1: y(G.p1), x2: x(G.i2), y2: y(G.p2), stroke: G.color, "stroke-width": 1.6, "stroke-dasharray": G.dash || "", "clip-path": `url(#${clipId})` }, svg);
     });
-    const lineY = [];                      // 价位线标签：太近就往下错开
-    (opts.lines || []).slice().sort((a, b) => b.y - a.y).forEach(L => {
-      el("line", { x1: padL, x2: W - padR, y1: y(L.y), y2: y(L.y), stroke: L.color || "#c2410c", "stroke-dasharray": "5 4", "stroke-width": 1.2 }, svg);
-      let ly = y(L.y) - 4;
-      while (lineY.some(u => Math.abs(u - ly) < 12)) ly += 12;
-      lineY.push(ly);
-      el("text", { x: padL + 4, y: ly, class: "axis band-l", fill: L.color || "#c2410c" }, svg).textContent = L.label;
+    (opts.lines || []).slice().sort((a, b) => b.y - a.y).forEach(L => {   // 价位线：名字在图例，精确价位在右侧价签（太近就往下错开）
+      if (!inR(L.y)) return;
+      const c = L.color || "#c2410c";
+      el("line", { x1: padL, x2: W - padR, y1: y(L.y), y2: y(L.y), stroke: c, "stroke-dasharray": "5 4", "stroke-width": 1.4 }, svg);
+      let ay = y(L.y);
+      while (usedY.some(u => Math.abs(u - ay) < fs * 1.4)) ay += fs * 1.4;
+      usedY.push(ay);
+      axisTag(svg, W, padR, ay, c, L.y.toFixed(L.y >= 1000 ? 1 : 2), fs);
     });
 
     if (opts.type === "line") {
@@ -402,7 +476,7 @@ function priceChart(container, opts) {
       el("path", { d, fill: "none", stroke: S.line, "stroke-width": 1.8 }, svg);
     }
 
-    const vMax = Math.max(...rows.map(r => r.v));
+    const vMax = Math.max(...rows.map(r => r.v)), placed = [];   // placed = 已画的小标签框（防叠字）
     rows.forEach((r, i) => {
       const up = r.c >= r.o;
       const g = el("g", {}, svg);
@@ -419,7 +493,7 @@ function priceChart(container, opts) {
       }
       if (opts.volume) {
         const vh = r.v / vMax * (volH - 8);
-        el("rect", { x: x(i) - bw / 2, y: H - 22 - vh, width: bw, height: vh,
+        el("rect", { x: x(i) - bw / 2, y: volBase - vh, width: bw, height: vh,
                      fill: opts.type === "line" ? "#9aa4b2" : (up ? S.upStroke : S.downStroke), opacity: 0.45 }, g);
       }
       if (opts.labels && opts.labels[r.date]) {   // 小标签：字符串 = 蜡烛下方；{text, dir} = 看涨在下方（蓝）、看跌在上方（橙）
@@ -429,7 +503,13 @@ function priceChart(container, opts) {
           const cy = above ? y(r.h) - 7 : y(r.l) + 7;
           el("path", { d: `M${x(i)} ${cy - 4}l4 4l-4 4l-4 -4z`, fill: "#fff", stroke: "#6b7280", "stroke-width": 1.3 }, svg);
         } else {
-          el("text", { x: t.left ? x(i) - 9 : x(i), y: t.left ? y(above ? r.h : r.l) + 4 : above ? Math.max(y(r.h) - 5, 10) : Math.min(y(r.l) + 13, padT + priceH + 10),
+          // 标签之间不叠：和已画的标签框相撞就继续往外挪（上方的往上、下方的往下）
+          const fsS = 11 * k, tw = textW(t.text, fsS), lx = t.left ? x(i) - 9 : x(i), x0 = t.left ? lx - tw : lx - tw / 2;
+          let ly = t.left ? y(above ? r.h : r.l) + 4 : above ? Math.max(y(r.h) - 5, 10) : Math.min(y(r.l) + 13, padT + priceH + 10);
+          const hit = yy => placed.some(P => x0 < P.x1 + 2 && x0 + tw > P.x0 - 2 && yy - fsS < P.y1 && yy > P.y1 - fsS - 1);
+          for (let n = 0; n < 6 && hit(ly); n++) ly += (above ? -1 : 1) * (fsS + 2);
+          placed.push({ x0, x1: x0 + tw, y1: ly });
+          el("text", { x: lx, y: ly,
                        "text-anchor": t.left ? "end" : "middle",
                        class: "clabel" + (t.cls ? " " + t.cls : t.dir > 0 ? " bull" : t.dir < 0 ? " bear" : "") }, svg).textContent = t.text;
         }
@@ -470,7 +550,7 @@ function priceChart(container, opts) {
       hit.addEventListener("click", () => window.csSelectCandle && window.csSelectCandle(r));
       hit.style.cursor = "pointer";
     });
-    if (opts.volume) el("text", { x: padL + 4, y: H - 22 - volH + 14, class: "axis" }, svg).textContent = "成交量";
+    if (opts.volume) el("text", { x: W - padR + 6, y: volBase - (volH - 8) / 2 + fs * 0.36, class: "axis" }, svg).textContent = "成交量";   // 写在右侧轴的空白处，不压柱子
     if (opts.power) {   // 多空力量条：每天一格，收盘在全天区间的位置（+1 蓝 = 买方控制到收盘，−1 橙 = 卖方），颜色越深越彻底
       const py = padT + priceH + 6;
       rows.forEach((r, i) => {
@@ -481,6 +561,7 @@ function priceChart(container, opts) {
     }
   }
   draw();
+  watchWidth(box, chart);
   return chart;
 }
 
@@ -492,8 +573,10 @@ function indicatorChart(container, opts) {
   charts.set(box.id, chart);
   function draw() {
     box.querySelectorAll("svg").forEach(s => s.remove());
-    const W = 900, H = opts.height || 140, padL = 8, padR = 58, padT = 8, padB = 8, rows = opts.rows;
+    const W = 900, k = scaleOf(box, W), fs = 12 * k, padL = 8, padR = Math.round(66 * k), padB = 8, rows = opts.rows;   // padR 和 priceChart 一致，竖直对齐
+    const titleH = opts.title ? fs + 8 : 0, padT = 8 + titleH, H = (opts.height || 140) + titleH;   // 标题单独一行，不压在线上
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart" }, null);
+    fontVars(svg, k);
     box.prepend(svg);
     const vals = opts.series.flatMap(s => s.values.filter(v => v !== null));
     const lo = opts.yMin ?? Math.min(0, ...vals), hi = opts.yMax ?? Math.max(...vals);
@@ -501,9 +584,9 @@ function indicatorChart(container, opts) {
     const step = (W - padL - padR) / rows.length, x = i => padL + step * (i + 0.5);
     (opts.levels || []).forEach(L => {
       el("line", { x1: padL, x2: W - padR, y1: y(L.y), y2: y(L.y), class: "grid", "stroke-dasharray": "4 3" }, svg);
-      el("text", { x: W - padR + 6, y: y(L.y) + 4, class: "axis" }, svg).textContent = L.label ?? L.y;
+      el("text", { x: W - padR + 6, y: y(L.y) + fs * 0.36, class: "axis" }, svg).textContent = L.label ?? L.y;
     });
-    if (opts.title) el("text", { x: padL + 4, y: padT + 11, class: "axis" }, svg).textContent = opts.title;
+    if (opts.title) el("text", { x: padL + 2, y: 4 + fs, class: "axis legend-t" }, svg).textContent = opts.title;
     opts.series.forEach(S => {
       if (S.type === "bar") {
         S.values.forEach((v, i) => { if (v === null) return; el("rect", { x: x(i) - step * 0.35, y: Math.min(y(v), y(0)), width: step * 0.7, height: Math.abs(y(v) - y(0)), fill: S.colors ? S.colors[i] : v >= 0 ? "#16a34a" : "#dc2626", opacity: 0.55 }, svg); });
@@ -517,6 +600,7 @@ function indicatorChart(container, opts) {
     });
   }
   draw();
+  watchWidth(box, chart);
 }
 
 // 新三价线 / 砖形图 / 折线图：没有时间轴，一列是一根线 / 一块砖 / 一段。
@@ -528,9 +612,13 @@ function altChart(container, opts) {
   function draw() {
     const S = SCHEMES[scheme];
     box.querySelectorAll("svg").forEach(s => s.remove());
-    const items = opts.items, n = items.length, W = 900, H = opts.height || 380, padL = 8, padR = 58, padT = 14, padB = 14;
+    const items = opts.items, n = items.length, W = 900, k = scaleOf(box, W), fs = 12 * k, padL = 8, padR = Math.round(66 * k), padB = 14;
+    const LG = legendLayout((opts.levels || []).filter(L => L.label).map(L => ({ kind: "line", color: L.color, text: L.label })), padL, W - padR, fs);
+    const padT = 14 + LG.h, H = (opts.height || 380) + LG.h;
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart" }, null);
+    fontVars(svg, k);
     box.prepend(svg);
+    drawLegend(svg, LG, 6, fs);
     const vals = opts.type === "kagi" ? items.flatMap(s => [s.start, s.end]) : items.flatMap(b => [b.lo, b.hi]);
     (opts.levels || []).forEach(L => vals.push(L.y));
     const lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.05;
@@ -539,11 +627,13 @@ function altChart(container, opts) {
     for (let k = 0; k <= 4; k++) {
       const v = lo - pad + (hi - lo + 2 * pad) * k / 4;
       el("line", { x1: padL, x2: W - padR, y1: y(v), y2: y(v), class: "grid" }, svg);
-      el("text", { x: W - padR + 6, y: y(v) + 4, class: "axis" }, svg).textContent = v.toFixed(v < 20 ? 2 : 0);
+      el("text", { x: W - padR + 6, y: y(v) + fs * 0.36, class: "axis" }, svg).textContent = v.toFixed(v < 20 ? 2 : 0);
     }
-    (opts.levels || []).forEach(L => {
-      el("line", { x1: padL, x2: W - padR, y1: y(L.y), y2: y(L.y), stroke: L.color, "stroke-dasharray": "5 4", "stroke-width": 1.2 }, svg);
-      el("text", { x: padL + 4, y: y(L.y) - 4, class: "axis", fill: L.color }, svg).textContent = L.label;
+    const usedY = [];
+    (opts.levels || []).forEach(L => {   // 名字在上方图例，价位在右侧价签
+      el("line", { x1: padL, x2: W - padR, y1: y(L.y), y2: y(L.y), stroke: L.color, "stroke-dasharray": "5 4", "stroke-width": 1.4 }, svg);
+      let ay = y(L.y); while (usedY.some(u => Math.abs(u - ay) < fs * 1.4)) ay += fs * 1.4; usedY.push(ay);
+      axisTag(svg, W, padR, ay, L.color, L.y.toFixed(L.y >= 1000 ? 1 : 2), fs);
     });
     const tip = (j, html) => {
       const hit = el("rect", { x: x(j) - cw / 2, y: 0, width: cw, height: H, fill: "transparent" }, svg);
@@ -573,6 +663,7 @@ function altChart(container, opts) {
     }
   }
   draw();
+  watchWidth(box, chart);
 }
 
 // 点数图：cols = [{type, top, bottom, start, end}], box = 格子大小
